@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Grammar Quiz</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f0f0; padding: 20px; }
+    #quiz-box { background: #fff; padding: 20px; border-radius: 8px; max-width: 700px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    .question { font-size: 18px; margin-bottom: 10px; }
+    .options label { display: block; margin-bottom: 8px; cursor: pointer; }
+    #next-btn, #submit-btn, #restart-btn { margin-top: 20px; padding: 10px 20px; font-size: 16px; cursor: pointer; }
+    #result { margin-top: 20px; }
+    .correct { color: green; }
+    .incorrect { color: red; }
+  </style>
+</head>
+<body>
+  <div id="quiz-box">
+    <div id="quiz"></div>
+    <button id="next-btn" onclick="nextQuestion()">Next</button>
+    <button id="submit-btn" onclick="showResults()" style="display:none">Submit</button>
+    <button id="restart-btn" onclick="restartQuiz()" style="display:none">Restart</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "1) Change the verb 'arrive' to the Simple Past:",
+        options: ["arrives", "arrived", "arriving", "arrival"],
+        answer: "arrived",
+        explanation: "'Arrive' is a regular verb, so we add -ed in the past: arrived."
+      },
+      {
+        question: "2) Complete: ______ children playing football.",
+        options: ["There is", "There are", "There were", "There be"],
+        answer: "There are",
+        explanation: "We use 'There are' with plural nouns like 'children'."
+      },
+      {
+        question: "3) Rewrite in plural: The tomato is in the box.",
+        options: ["The tomatoes are in the boxes.", "The tomato is in the boxes.", "The tomatoes is in the box.", "The tomato are in the box."],
+        answer: "The tomatoes are in the boxes.",
+        explanation: "Both 'tomato' and 'box' must be in the plural: tomatoes, boxes."
+      },
+      {
+        question: "4) Choose the correct preposition: Gael is studying ___ Paris.",
+        options: ["on", "at", "in", "under"],
+        answer: "in",
+        explanation: "We use 'in' with cities and countries."
+      },
+      {
+        question: "5) Complete with much or many: There is not ______ water in the bottle.",
+        options: ["many", "much", "a lot", "few"],
+        answer: "much",
+        explanation: "'Water' is uncountable, so we use 'much'."
+      },
+      {
+        question: "6) The politician likes to see (many / much) people.",
+        options: ["many", "much", "a few", "little"],
+        answer: "many",
+        explanation: "'People' is a countable plural noun, so we use 'many'."
+      },
+      {
+        question: "7) Complete: I flew (a little / little / much).",
+        options: ["a little", "little", "much", "many"],
+        answer: "a little",
+        explanation: "'A little' is used for small quantities in positive sentences."
+      },
+      {
+        question: "8) Plural of 'photo':",
+        options: ["photos", "photoes", "photies", "phota"],
+        answer: "photos",
+        explanation: "Words ending in 'o' usually just add 's' when they are photo-related."
+      },
+      {
+        question: "9) Translate to English: 'garrafa'",
+        options: ["glass", "bottle", "jar", "cup"],
+        answer: "bottle",
+        explanation: "'Garrafa' in English is 'bottle'."
+      },
+      {
+        question: "10) Complete the sentence: Samara is going to Europe ___ Monday.",
+        options: ["at", "in", "on", "by"],
+        answer: "on",
+        explanation: "We use 'on' with days of the week."
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    const userAnswers = [];
+
+    function loadQuestion() {
+      const q = quizData[currentQuestion];
+      const quiz = document.getElementById('quiz');
+      quiz.innerHTML = `<div class="question">${q.question}</div>
+        <div class="options">
+        ${q.options.map((opt, idx) => `<label><input type="radio" name="option" value="${opt}"> ${opt}</label>`).join('')}
+        </div>`;
+      document.getElementById('next-btn').style.display = 'inline';
+      document.getElementById('submit-btn').style.display = 'none';
+    }
+
+    function nextQuestion() {
+      const selected = document.querySelector('input[name="option"]:checked');
+      if (!selected) return alert("Choose an option!");
+      const answer = selected.value;
+      userAnswers.push(answer);
+      if (answer === quizData[currentQuestion].answer) score++;
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        loadQuestion();
+      } else {
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById('submit-btn').style.display = 'inline';
+      }
+    }
+
+    function showResults() {
+      let result = `<h3>Your Score: ${score} / ${quizData.length}</h3>`;
+      quizData.forEach((q, i) => {
+        const userAns = userAnswers[i];
+        const correct = userAns === q.answer;
+        result += `<p><strong>Q${i+1}: ${q.question}</strong><br>
+        Your answer: <span class="${correct ? 'correct' : 'incorrect'}">${userAns}</span><br>
+        Correct answer: <span class="correct">${q.answer}</span><br>
+        <em>Explanation:</em> ${q.explanation}</p>`;
+      });
+      document.getElementById('quiz').innerHTML = result;
+      document.getElementById('submit-btn').style.display = 'none';
+      document.getElementById('restart-btn').style.display = 'inline';
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      userAnswers.length = 0;
+      loadQuestion();
+      document.getElementById('result').innerHTML = '';
+      document.getElementById('restart-btn').style.display = 'none';
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
